@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>STAND AGAINST RACISM — Racism Is Never Okay</title>
+<meta name="description" content="A global anti-racism information and support website. Understand racism, find support near you, know your rights, and take action. Your voice. Your rights. Your support." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ============ NAVIGATION ============ -->
+<a class="skip-link" href="#home">Skip to main content</a>
+<header class="site-header" id="siteHeader">
+  <nav class="nav container" aria-label="Main navigation">
+    <a class="brand" href="#home" aria-label="Stand Against Racism — home">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__text">STAND<br />AGAINST RACISM</span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="nav-menu" id="navMenu">
+      <ul class="nav-links">
+        <li><a href="#home" class="nav-link is-active" data-nav="home">HOME</a></li>
+        <li><a href="#understand" class="nav-link" data-nav="understand">UNDERSTAND RACISM</a></li>
+        <li><a href="#find-support" class="nav-link" data-nav="find-support">FIND SUPPORT</a></li>
+        <li><a href="#rights" class="nav-link" data-nav="rights">KNOW YOUR RIGHTS</a></li>
+        <li><a href="#take-action" class="nav-link" data-nav="take-action">TAKE ACTION</a></li>
+        <li><a href="#about" class="nav-link" data-nav="about">ABOUT</a></li>
+      </ul>
+      <a href="#find-support" class="btn btn--nav">FIND SUPPORT</a>
+      <div class="lang-switch" id="langSwitch">
+        <button class="lang-switch__btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose language">
+          <span class="lang-switch__globe" aria-hidden="true">◎</span>
+          <span id="langCurrent">EN</span>
+          <span class="lang-switch__caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="lang-switch__panel" id="langPanel" role="listbox" aria-label="Languages">
+          <button type="button" role="option" data-lang="en" aria-selected="true">English<span>EN</span></button>
+          <button type="button" role="option" data-lang="zh-CN" aria-selected="false">中文<span>ZH</span></button>
+          <button type="button" role="option" data-lang="ja" aria-selected="false">日本語<span>JA</span></button>
+          <button type="button" role="option" data-lang="ko" aria-selected="false">한국어<span>KO</span></button>
+          <button type="button" role="option" data-lang="fr" aria-selected="false">Français<span>FR</span></button>
+          <button type="button" role="option" data-lang="es" aria-selected="false">Español<span>ES</span></button>
+          <button type="button" role="option" data-lang="hi" aria-selected="false">हिन्दी<span>HI</span></button>
+          <button type="button" role="option" data-lang="ur" aria-selected="false">اردو<span>UR</span></button>
+          <button type="button" role="option" data-lang="ms" aria-selected="false">Bahasa Melayu<span>MS</span></button>
+          <button type="button" role="option" data-lang="ar" aria-selected="false">العربية<span>AR</span></button>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ============ PART 1 — HOME ============ -->
+<section class="hero" id="home" aria-labelledby="hero-title">
+  <div class="hero__grid" aria-hidden="true"></div>
+  <svg class="hero__globe" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+    <circle cx="300" cy="300" r="228" stroke="currentColor" stroke-width="1" opacity=".45"/>
+    <ellipse cx="300" cy="300" rx="228" ry="90" stroke="currentColor" stroke-width="1" opacity=".35"/>
+    <ellipse cx="300" cy="300" rx="228" ry="160" stroke="currentColor" stroke-width="1" opacity=".25"/>
+    <ellipse cx="300" cy="300" rx="90" ry="228" stroke="currentColor" stroke-width="1" opacity=".35"/>
+    <ellipse cx="300" cy="300" rx="160" ry="228" stroke="currentColor" stroke-width="1" opacity=".25"/>
+    <line x1="72" y1="300" x2="528" y2="300" stroke="currentColor" stroke-width="1" opacity=".35"/>
+    <line x1="300" y1="72" x2="300" y2="528" stroke="currentColor" stroke-width="1" opacity=".35"/>
+    <circle cx="190" cy="205" r="4" fill="currentColor"/><circle cx="352" cy="170" r="3" fill="currentColor"/>
+    <circle cx="410" cy="330" r="5" fill="currentColor"/><circle cx="250" cy="408" r="3" fill="currentColor"/>
+    <circle cx="148" cy="330" r="3" fill="currentColor"/><circle cx="330" cy="268" r="4" fill="currentColor"/>
+  </svg>
+
+  <div class="container hero__inner">
+    <p class="hero__eyebrow reveal"><span class="dot"></span> STAND AGAINST RACISM <span class="sep">/</span> GLOBAL SUPPORT HUB</p>
+    <h1 id="hero-title" class="hero__title">
+      <span class="hero__line reveal">RACISM IS</span>
+      <span class="hero__line reveal">NEVER OKAY<span class="hero__period">.</span></span>
+    </h1>
+    <p class="hero__sub reveal">Stand against discrimination.<br />Know where to seek help.</p>
+    <div class="hero__copy reveal">
+      <p>Everyone deserves to feel safe, respected and accepted, regardless of their race, ethnicity or cultural background.</p>
+      <p>This platform provides information, support resources and practical guidance for people who want to understand racism, protect their rights and make a difference.</p>
+    </div>
+    <div class="hero__actions reveal">
+      <a href="#find-support" class="btn btn--light">FIND SUPPORT <span aria-hidden="true">↗</span></a>
+      <a href="#understand" class="btn btn--ghost">LEARN MORE <span aria-hidden="true">→</span></a>
+    </div>
+
+    <p class="hero__tagline reveal">YOUR VOICE. YOUR RIGHTS. YOUR SUPPORT.</p>
+  </div>
+
+  <!-- Hero language picker: small top-right button that opens a dropdown -->
+  <div class="hero__langpick" data-no-i18n>
+    <button type="button" class="hero__langpick-btn" id="heroLangBtn"
+            aria-haspopup="listbox" aria-expanded="false" aria-label="Choose language">
+      <span class="hero__langpick-globe" aria-hidden="true">◎</span>
+      <span id="heroLangCode">EN</span>
+      <span class="hero__langpick-caret" aria-hidden="true">▾</span>
+    </button>
+    <div class="hero__langpick-panel" id="heroLangPanel" role="listbox" aria-label="Languages">
+      <button type="button" role="option" data-lang="en" aria-selected="true">English<span>EN</span></button>
+      <button type="button" role="option" data-lang="zh-CN" aria-selected="false">中文<span>ZH</span></button>
+      <button type="button" role="option" data-lang="ja" aria-selected="false">日本語<span>JA</span></button>
+      <button type="button" role="option" data-lang="ko" aria-selected="false">한국어<span>KO</span></button>
+      <button type="button" role="option" data-lang="fr" aria-selected="false">Français<span>FR</span></button>
+      <button type="button" role="option" data-lang="es" aria-selected="false">Español<span>ES</span></button>
+      <button type="button" role="option" data-lang="hi" aria-selected="false">हिन्दी<span>HI</span></button>
+      <button type="button" role="option" data-lang="ur" aria-selected="false">اردو<span>UR</span></button>
+      <button type="button" role="option" data-lang="ms" aria-selected="false">Bahasa Melayu<span>MS</span></button>
+      <button type="button" role="option" data-lang="ar" aria-selected="false">العربية<span>AR</span></button>
+    </div>
+  </div>
+
+  <div class="hero__scroll" aria-hidden="true"><span>SCROLL</span><i></i></div>
+</section>
+
+<!-- Quick access -->
+<section class="section section--white" id="quick-access">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow">01 / QUICK ACCESS</p>
+      <h2 class="section-title">HOW CAN WE HELP YOU?</h2>
+      <p class="section-lead">Find the information and resources you need.</p>
+    </header>
+    <div class="card-grid card-grid--3">
+      <article class="quick-card reveal" style="--d:0ms">
+        <div class="quick-card__top"><span class="index">01</span><span class="arrow" aria-hidden="true">↗</span></div>
+        <h3>UNDERSTAND<br />RACISM</h3>
+        <p>Learn what racism looks like, how it happens and why it matters.</p>
+        <a href="#understand" class="card-link">EXPLORE <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="quick-card reveal" style="--d:90ms">
+        <div class="quick-card__top"><span class="index">02</span><span class="arrow" aria-hidden="true">↗</span></div>
+        <h3>FIND<br />SUPPORT</h3>
+        <p>Discover organizations, hotlines and support services in different countries.</p>
+        <a href="#find-support" class="card-link">FIND RESOURCES <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="quick-card reveal" style="--d:180ms">
+        <div class="quick-card__top"><span class="index">03</span><span class="arrow" aria-hidden="true">↗</span></div>
+        <h3>KNOW YOUR<br />RIGHTS</h3>
+        <p>Understand what steps you can take when you experience or witness discrimination.</p>
+        <a href="#rights" class="card-link">LEARN MORE <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Country overview -->
+<section class="section section--tint" id="country-overview">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow">02 / AROUND THE WORLD</p>
+      <h2 class="section-title">SUPPORT AROUND THE WORLD</h2>
+      <p class="section-lead">Find organizations and support services based on your location.</p>
+    </header>
+    <div class="country-grid" id="countryGrid">
+      <a href="#find-support" class="country-card reveal" data-country="us" style="--d:0ms"><span class="country-card__code">US</span><span class="country-card__name">United States</span><span class="country-card__arrow" aria-hidden="true">↗</span></a>
+      <a href="#find-support" class="country-card reveal" data-country="uk" style="--d:60ms"><span class="country-card__code">UK</span><span class="country-card__name">United Kingdom</span><span class="country-card__arrow" aria-hidden="true">↗</span></a>
+      <a href="#find-support" class="country-card reveal" data-country="ca" style="--d:120ms"><span class="country-card__code">CA</span><span class="country-card__name">Canada</span><span class="country-card__arrow" aria-hidden="true">↗</span></a>
+      <a href="#find-support" class="country-card reveal" data-country="au" style="--d:180ms"><span class="country-card__code">AU</span><span class="country-card__name">Australia</span><span class="country-card__arrow" aria-hidden="true">↗</span></a>
+      <a href="#find-support" class="country-card reveal" data-country="nz" style="--d:240ms"><span class="country-card__code">NZ</span><span class="country-card__name">New Zealand</span><span class="country-card__arrow" aria-hidden="true">↗</span></a>
+      <a href="#find-support" class="country-card reveal" data-country="intl" style="--d:300ms"><span class="country-card__code">∞</span><span class="country-card__name">International Resources</span><span class="country-card__arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- Closing -->
+<section class="closing">
+  <div class="container closing__inner reveal">
+    <p class="eyebrow eyebrow--light">A MESSAGE FOR EVERYONE</p>
+    <h2>A MORE INCLUSIVE WORLD<br />STARTS WITH US.</h2>
+    <p>Understanding, respect and action can help create communities where everyone belongs.</p>
+    <a href="#find-support" class="btn btn--light">EXPLORE RESOURCES <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+
+<!-- ============ PART 2 — UNDERSTAND RACISM ============ -->
+<section class="section section--white" id="understand">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow">PART 2 / EDUCATION</p>
+      <h2 class="section-title">UNDERSTAND RACISM</h2>
+      <p class="section-lead">Clear, simple information about racial discrimination — what it is, how it shows up, and why awareness matters.</p>
+    </header>
+
+    <!-- 2.1 -->
+    <div class="block">
+      <div class="block__head reveal"><p class="eyebrow">2.1 / DEFINITION</p><h3 class="block-title">WHAT IS RACISM?</h3></div>
+      <div class="prose reveal">
+        <p>Racism refers to prejudice, discrimination or unfair treatment directed at people because of their race, ethnicity or cultural background.</p>
+        <p>Racism can appear in individual behaviour, everyday interactions, institutions and wider social systems. Sometimes it is obvious and direct. Other times, it can be subtle and difficult to recognize.</p>
+      </div>
+      <div class="card-grid card-grid--3">
+        <article class="info-card reveal" style="--d:0ms"><span class="info-card__num">01</span><h4>Individual Racism</h4><p>Occurs when a person treats someone unfairly because of their racial or ethnic background.</p><ul><li>Making offensive comments about someone's race</li><li>Using racial stereotypes to judge another person</li><li>Excluding someone because of their ethnicity</li></ul></article>
+        <article class="info-card reveal" style="--d:90ms"><span class="info-card__num">02</span><h4>Institutional Racism</h4><p>Occurs when rules, policies or practices within an organization create unfair disadvantages for certain racial or ethnic groups.</p><ul><li>Unequal opportunities in education or employment</li><li>Unfair treatment when accessing services</li><li>Policies that disadvantage particular communities</li></ul></article>
+        <article class="info-card reveal" style="--d:180ms"><span class="info-card__num">03</span><h4>Systemic Racism</h4><p>Refers to wider patterns of inequality that are built into social structures and institutions.</p><ul><li>Long-term inequalities in access to opportunities</li><li>Unequal representation in certain areas of society</li><li>Historical disadvantages that continue to affect communities</li></ul></article>
+      </div>
+    </div>
+
+    <!-- 2.2 -->
+    <div class="block">
+      <div class="block__head reveal"><p class="eyebrow">2.2 / FORMS</p><h3 class="block-title">RACISM CAN TAKE MANY FORMS.</h3></div>
+      <p class="block-lead reveal">Racism does not always look the same. It can happen through words, actions, decisions or online behaviour.</p>
+      <div class="card-grid card-grid--2">
+        <article class="info-card reveal" style="--d:0ms"><span class="info-card__num">01</span><h4>Verbal Racism</h4><p>Using offensive language, racial slurs or comments that target someone's racial or ethnic background.</p><ul><li>Racial insults</li><li>Offensive jokes about someone's ethnicity</li><li>Comments suggesting someone does not belong because of their appearance or background</li></ul></article>
+        <article class="info-card reveal" style="--d:70ms"><span class="info-card__num">02</span><h4>Social Exclusion</h4><p>Leaving people out or treating them differently because of their race or cultural background.</p><ul><li>Excluding someone from a social group</li><li>Refusing to work with someone because of their ethnicity</li><li>Treating someone as an outsider because of their cultural identity</li></ul></article>
+        <article class="info-card reveal" style="--d:140ms"><span class="info-card__num">03</span><h4>Online Racism</h4><p>Racial discrimination, harassment or hateful content that occurs through digital platforms.</p><ul><li>Racist comments on social media</li><li>Sharing offensive racial stereotypes</li><li>Sending discriminatory messages</li></ul></article>
+        <article class="info-card reveal" style="--d:210ms"><span class="info-card__num">04</span><h4>Discrimination in Education and Employment</h4><p>Treating people unfairly in schools, universities or workplaces because of their race or ethnicity.</p><ul><li>Unequal treatment by teachers or employers</li><li>Unfair assumptions about someone's ability</li><li>Unequal access to opportunities</li></ul></article>
+        <article class="info-card reveal" style="--d:280ms"><span class="info-card__num">05</span><h4>Everyday Racism</h4><p>Small or repeated actions that communicate racial prejudice or make people feel uncomfortable or unwelcome.</p><ul><li>Repeatedly making assumptions about someone's nationality</li><li>Unnecessary comments about someone's appearance or accent</li><li>Treating someone as less capable because of their background</li></ul></article>
+      </div>
+    </div>
+
+    <!-- 2.3 -->
+    <div class="block">
+      <div class="block__head reveal"><p class="eyebrow">2.3 / IMPACT</p><h3 class="block-title">THE IMPACT OF RACISM GOES BEYOND WORDS.</h3></div>
+      <p class="block-lead reveal">Racial discrimination can affect people's confidence, relationships, education and sense of belonging.</p>
+      <div class="impact-grid">
+        <div class="impact reveal" style="--d:0ms"><span class="impact__icon" aria-hidden="true">01</span><h4>Emotional Impact</h4><p>Experiencing discrimination may lead to stress, frustration, fear, sadness or a loss of confidence.</p></div>
+        <div class="impact reveal" style="--d:80ms"><span class="impact__icon" aria-hidden="true">02</span><h4>Social Impact</h4><p>People may feel excluded from communities, friendships or social activities.</p></div>
+        <div class="impact reveal" style="--d:160ms"><span class="impact__icon" aria-hidden="true">03</span><h4>Educational Impact</h4><p>Discrimination can make it harder for students to feel comfortable participating in class, building relationships or accessing equal opportunities.</p></div>
+        <div class="impact reveal" style="--d:240ms"><span class="impact__icon" aria-hidden="true">04</span><h4>Long-Term Impact</h4><p>Repeated experiences of discrimination may affect a person's sense of identity, belonging and trust in society.</p></div>
+      </div>
+      <p class="pullquote reveal">"Everyone deserves to be treated with dignity. No one should have to experience discrimination because of who they are."</p>
+    </div>
+
+    <!-- 2.4 -->
+    <div class="block">
+      <div class="block__head reveal"><p class="eyebrow">2.4 / MYTHS</p><h3 class="block-title">LET'S CHALLENGE THE MYTHS.</h3></div>
+      <div class="myth-list">
+        <div class="myth reveal"><div class="myth__side myth__side--myth"><span>MYTH 01</span><p>"Racism only happens when someone uses offensive language."</p></div><div class="myth__side myth__side--fact"><span>FACT</span><p>Racism can also appear through exclusion, unfair decisions, stereotypes and unequal treatment.</p></div></div>
+        <div class="myth reveal"><div class="myth__side myth__side--myth"><span>MYTH 02</span><p>"Racism is always intentional."</p></div><div class="myth__side myth__side--fact"><span>FACT</span><p>Some discriminatory behaviour is intentional, while other actions may result from unconscious bias or stereotypes. Both can cause harm.</p></div></div>
+        <div class="myth reveal"><div class="myth__side myth__side--myth"><span>MYTH 03</span><p>"Racism is only a problem in certain countries."</p></div><div class="myth__side myth__side--fact"><span>FACT</span><p>Racial discrimination can happen anywhere, although its forms and social context may differ.</p></div></div>
+        <div class="myth reveal"><div class="myth__side myth__side--myth"><span>MYTH 04</span><p>"One small comment cannot make a difference."</p></div><div class="myth__side myth__side--fact"><span>FACT</span><p>Repeated comments and everyday discriminatory behaviour can affect how safe and accepted someone feels.</p></div></div>
+        <div class="myth reveal"><div class="myth__side myth__side--myth"><span>MYTH 05</span><p>"People should simply ignore racism."</p></div><div class="myth__side myth__side--fact"><span>FACT</span><p>People have different ways of responding to discrimination. Seeking support, reporting incidents or setting boundaries can all be valid choices.</p></div></div>
+      </div>
+    </div>
+
+    <!-- 2.5 -->
+    <div class="block block--end">
+      <div class="block__head reveal"><p class="eyebrow">2.5 / AWARENESS</p><h3 class="block-title">UNDERSTANDING IS THE FIRST STEP.</h3></div>
+      <div class="prose reveal">
+        <p>Learning about racism helps us recognize unfair treatment, question stereotypes and understand experiences different from our own.</p>
+        <p>Awareness alone cannot solve every problem, but it can encourage people to make better decisions, support others and contribute to a more inclusive community.</p>
+      </div>
+      <div class="statement reveal"><span>RESPECT SHOULD NEVER DEPEND ON RACE.</span><a href="#find-support" class="btn btn--blue">FIND SUPPORT <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 3 — FIND SUPPORT ============ -->
+<section class="section section--blue" id="find-support">
+  <div class="container">
+    <header class="section-head section-head--light reveal">
+      <p class="eyebrow eyebrow--light">PART 3 / SUPPORT DIRECTORY</p>
+      <h2 class="section-title">FIND SUPPORT</h2>
+      <p class="section-lead">Looking for help? Explore organizations and support services in your country.</p>
+    </header>
+
+    <div class="notice notice--top reveal">
+      <span class="notice__icon" aria-hidden="true">i</span>
+      <p>Services, eligibility and opening hours may vary by location. Please check the official organization website for the latest information.</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="dir-controls reveal">
+      <div class="tabs" id="countryTabs" role="tablist" aria-label="Filter by country">
+        <button class="tab is-active" role="tab" aria-selected="true" data-filter="all">ALL</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="us">UNITED STATES</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="uk">UNITED KINGDOM</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="ca">CANADA</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="au">AUSTRALIA</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="nz">NEW ZEALAND</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="intl">INTERNATIONAL</button>
+      </div>
+      <div class="search-row">
+        <label class="search" for="orgSearch">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input type="search" id="orgSearch" placeholder="Search by organization, country, support type or language…" autocomplete="off" />
+        </label>
+        <div class="cat-filters" id="catFilters" aria-label="Filter by category">
+          <button class="chip is-active" data-cat="all">All services</button>
+          <button class="chip" data-cat="emergency">Emergency &amp; Reporting</button>
+          <button class="chip" data-cat="anti">Anti-Racism Orgs</button>
+          <button class="chip" data-cat="community">Asian &amp; Chinese Community</button>
+          <button class="chip" data-cat="legal">Legal Support</button>
+          <button class="chip" data-cat="health">Mental Health</button>
+          <button class="chip" data-cat="rights">Human Rights</button>
+        </div>
+      </div>
+      <p class="result-count" id="resultCount" data-no-i18n aria-live="polite">Showing all organizations</p>
+    </div>
+
+    <div class="org-grid" id="orgGrid" data-no-i18n><!-- rendered by script.js --></div>
+    <p class="empty-state" id="emptyState" data-no-i18n hidden>No organizations match your search. Try a different keyword or category.</p>
+
+    <!-- Emergency contacts -->
+    <div class="emergency-block reveal">
+      <div class="emergency-block__head"><p class="eyebrow eyebrow--light">IF YOU ARE IN DANGER</p><h3 class="block-title block-title--light">EMERGENCY CONTACTS</h3></div>
+      <p class="emergency-note">Emergency numbers are for immediate danger or when you need police, fire or medical assistance. For general discrimination advice, complaints or community support, contact the specialist organizations above.</p>
+      <div class="emergency-grid" id="emergencyGrid" data-no-i18n><!-- rendered by script.js --></div>
+    </div>
+
+    <!-- Students -->
+    <div class="students-block reveal">
+      <div class="block__head"><p class="eyebrow eyebrow--light">FOR STUDENTS</p><h3 class="block-title block-title--light">IF YOU EXPERIENCE RACISM AT SCHOOL</h3></div>
+      <ol class="student-list">
+        <li><strong>Prioritize your safety.</strong> If you feel threatened or are in immediate danger, leave the situation if possible and contact local emergency services.</li>
+        <li><strong>Seek support.</strong> Talk to a trusted teacher, school staff member, family member, friend or local community organization.</li>
+        <li><strong>Keep records when safe.</strong> If appropriate, note the time, place and relevant details, and keep any messages or evidence.</li>
+        <li><strong>Know your reporting options.</strong> Find out about your school's policy and the reporting channels in your country.</li>
+        <li><strong>Reach out for professional help.</strong> If it affects your mood or daily life, contact a school counsellor or qualified support service.</li>
+        <li><strong>You are not alone.</strong> Experiencing racism is not your fault. Asking for help is a valid and supported choice.</li>
+      </ol>
+    </div>
+
+    <!-- Verification notes -->
+    <details class="verify-details reveal">
+      <summary><span>VERIFICATION NOTES — INFORMATION TO CONFIRM BEFORE USE</span><span class="plus" aria-hidden="true">+</span></summary>
+      <div class="verify-body" id="verifyNotes" data-no-i18n><!-- rendered by script.js --></div>
+    </details>
+
+    <div class="source-note reveal">
+      <p><strong>Source &amp; integrity note.</strong> Organization names, phone numbers, email addresses, websites and service descriptions are preserved from the original anti-racism resource directory. Information marked "to be verified" has not been confirmed and should not be treated as verified. No missing contact details have been invented.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 5 — KNOW YOUR RIGHTS ============ -->
+<section class="section section--white" id="rights">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow">PART 5 / PRACTICAL GUIDANCE</p>
+      <h2 class="section-title">KNOW YOUR RIGHTS</h2>
+      <p class="section-lead">Clear, simple guidance on what you can do if you experience or witness racial discrimination. Your safety and wellbeing come first.</p>
+    </header>
+
+    <!-- 5.1 -->
+    <div class="block">
+      <div class="block__head reveal"><p class="eyebrow">5.1 / IF YOU EXPERIENCE RACISM</p><h3 class="block-title">WHAT CAN YOU DO IF YOU EXPERIENCE RACISM?</h3></div>
+      <p class="block-lead reveal">Experiencing racial discrimination can be upsetting and confusing. You do not have to deal with it alone. There is no single correct way to respond — choose the approach that feels safest for you.</p>
+      <div class="steps">
+        <div class="step reveal"><span class="step__num">01</span><div><h4>PRIORITIZE YOUR SAFETY</h4><p>Make sure you are somewhere safe. If you feel threatened or are in immediate danger, move away from the situation if possible and contact local emergency services.</p></div></div>
+        <div class="step reveal"><span class="step__num">02</span><div><h4>REACH OUT TO SOMEONE YOU TRUST</h4><p>Talk to someone who can support you, such as a trusted teacher, school counsellor, family member, friend or another responsible adult.</p></div></div>
+        <div class="step reveal"><span class="step__num">03</span><div><h4>KEEP A RECORD WHEN SAFE</h4><p>If appropriate and safe, write down what happened, including the date, location and relevant details. Keep any relevant messages or other records.</p></div></div>
+        <div class="step reveal"><span class="step__num">04</span><div><h4>LEARN ABOUT YOUR OPTIONS</h4><p>Find out whether your school, university or local community has a reporting procedure. You may also contact a human rights organization, anti-discrimination service or legal support organization.</p></div></div>
+        <div class="step reveal"><span class="step__num">05</span><div><h4>SEEK PROFESSIONAL SUPPORT IF NEEDED</h4><p>If the experience affects your emotional wellbeing or daily life, consider contacting a school counsellor or a qualified support service.</p></div></div>
+      </div>
+      <p class="statement statement--inline reveal">YOU DESERVE TO BE SAFE, RESPECTED AND HEARD.</p>
+    </div>
+
+    <!-- 5.2 -->
+    <div class="block">
+      <div class="block__head reveal"><p class="eyebrow">5.2 / IF YOU WITNESS RACISM</p><h3 class="block-title">WHAT IF YOU SEE SOMEONE ELSE EXPERIENCING RACISM?</h3></div>
+      <p class="block-lead reveal">Sometimes we may witness discrimination without knowing exactly what to do. Supporting someone does not always mean confronting the person responsible.</p>
+      <div class="card-grid card-grid--2">
+        <article class="info-card reveal"><span class="info-card__num">01</span><h4>Check on the Person</h4><p>Ask whether they are okay and whether they would like any help.</p><p class="phrase"><em>"Are you okay? Would you like me to stay with you?"</em></p></article>
+        <article class="info-card reveal"><span class="info-card__num">02</span><h4>Listen Without Judging</h4><p>Give them the opportunity to explain what happened. Avoid dismissing their experience or telling them how they should feel.</p><p class="phrase"><em>"I'm sorry that happened. I'm here to listen if you want to talk."</em></p></article>
+        <article class="info-card reveal"><span class="info-card__num">03</span><h4>Offer Practical Support</h4><p>Depending on the situation, you may offer to accompany them to a teacher, report the incident together or help them find appropriate support.</p></article>
+        <article class="info-card reveal"><span class="info-card__num">04</span><h4>Prioritize Safety</h4><p>Do not put yourself or others in danger. If the situation is threatening, seek help from responsible adults or relevant authorities.</p></article>
+      </div>
+      <p class="pullquote reveal">"Sometimes a small act of support can make a meaningful difference."</p>
+    </div>
+
+    <!-- 5.3 -->
+    <div class="block">
+      <div class="block__head reveal"><p class="eyebrow">5.3 / REPORTING</p><h3 class="block-title">KNOW YOUR REPORTING OPTIONS.</h3></div>
+      <p class="block-lead reveal">If you decide to report an incident, the appropriate process may depend on where it happened and which country or institution is involved.</p>
+      <div class="channel-grid">
+        <div class="channel reveal"><h4>School or University</h4><p>Schools and universities may have student support teams, safeguarding staff, counsellors or formal complaint procedures.</p></div>
+        <div class="channel reveal"><h4>Human Rights Organizations</h4><p>Human rights commissions and anti-discrimination organizations may provide information about your rights and possible complaint procedures.</p></div>
+        <div class="channel reveal"><h4>Local Authorities</h4><p>Depending on the nature and seriousness of an incident, local authorities may be able to provide assistance.</p></div>
+        <div class="channel reveal"><h4>Community Support Organizations</h4><p>Community organizations can help people understand available resources and access relevant support.</p></div>
+      </div>
+      <div class="notice reveal"><span class="notice__icon" aria-hidden="true">i</span><p>Reporting procedures and legal protections vary between countries. Check the relevant official website before taking action.</p></div>
+      <a href="#find-support" class="btn btn--blue reveal">FIND SUPPORT IN YOUR COUNTRY <span aria-hidden="true">↗</span></a>
+    </div>
+
+    <!-- 5.4 -->
+    <div class="block">
+      <div class="block__head reveal"><p class="eyebrow">5.4 / YOUR RIGHTS</p><h3 class="block-title">EVERYONE DESERVES EQUAL RESPECT.</h3></div>
+      <p class="block-lead reveal">Many countries have laws and policies designed to protect people from racial discrimination. However, the exact protections, definitions and reporting procedures differ between countries. The official authorities below are the right place to check.</p>
+      <div class="card-grid card-grid--2" id="rightsGrid" data-no-i18n><!-- rendered by script.js --></div>
+      <p class="fineprint reveal">Legal information here is limited to official authorities and their websites. No legal rights have been invented or paraphrased beyond what official sources state.</p>
+    </div>
+
+    <!-- 5.5 -->
+    <div class="block">
+      <div class="block__head reveal"><p class="eyebrow">5.5 / INTERNATIONAL STUDENTS</p><h3 class="block-title">STUDYING ABROAD? KNOW WHERE TO TURN.</h3></div>
+      <p class="block-lead reveal">Moving to another country can mean adapting to a new language, culture and education system. Knowing where to find support can make a difference.</p>
+      <div class="channel-grid">
+        <div class="channel reveal"><h4>Your School or University</h4><p>Find out who is responsible for student welfare, safeguarding and discrimination complaints.</p></div>
+        <div class="channel reveal"><h4>International Student Support Office</h4><p>Many educational institutions provide advice for international students, including information about wellbeing and student rights.</p></div>
+        <div class="channel reveal"><h4>Local Community Organizations</h4><p>Some organizations provide multilingual services and support for people from different cultural backgrounds.</p></div>
+        <div class="channel reveal"><h4>Professional Support Services</h4><p>If you need additional support, consider contacting a qualified counsellor, legal support service or relevant community organization.</p></div>
+      </div>
+      <p class="pullquote reveal">"You do not need to understand every local system before asking for help. It is okay to ask questions."</p>
+    </div>
+
+    <!-- 5.6 -->
+    <div class="block block--end">
+      <div class="block__head reveal"><p class="eyebrow">5.6 / REMINDERS</p><h3 class="block-title">REMEMBER THESE THINGS.</h3></div>
+      <ul class="reminders">
+        <li class="reveal">Racism is never your fault.</li>
+        <li class="reveal">You have the right to seek support.</li>
+        <li class="reveal">You do not have to respond immediately.</li>
+        <li class="reveal">Your safety comes first.</li>
+        <li class="reveal">Asking for help is a valid choice.</li>
+      </ul>
+      <div class="statement reveal"><span>YOU DESERVE TO BELONG, WHEREVER YOU ARE.</span><a href="#find-support" class="btn btn--blue">EXPLORE SUPPORT RESOURCES <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 6 — TAKE ACTION & ABOUT ============ -->
+<section class="section section--tint" id="take-action">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow">PART 6 / COMMUNITY</p>
+      <h2 class="section-title">TAKE ACTION &amp; ABOUT</h2>
+      <p class="section-lead">Creating a more inclusive community starts with how we treat the people around us. Small, realistic actions all count.</p>
+    </header>
+
+    <div class="block">
+      <div class="block__head reveal"><p class="eyebrow">6.1 / TAKE ACTION</p><h3 class="block-title">SMALL ACTIONS CAN MAKE A DIFFERENCE.</h3></div>
+      <div class="card-grid card-grid--3">
+        <article class="action-card reveal"><span class="action-card__num">01</span><h4>SPEAK UP WHEN IT IS SAFE</h4><p>Do not ignore discriminatory behaviour simply because it happens in front of you. You can express disagreement calmly, support the person affected or seek help from someone responsible.</p><p class="phrase"><em>"That comment is not okay."</em></p></article>
+        <article class="action-card reveal"><span class="action-card__num">02</span><h4>CHALLENGE STEREOTYPES</h4><p>Question assumptions about people based on their race, nationality or cultural background. Take time to understand individuals instead of judging them through stereotypes.</p></article>
+        <article class="action-card reveal"><span class="action-card__num">03</span><h4>LISTEN TO DIFFERENT EXPERIENCES</h4><p>People from different backgrounds may experience the world differently. Listen respectfully, remain open to learning and avoid dismissing experiences that are unfamiliar to you.</p></article>
+        <article class="action-card reveal"><span class="action-card__num">04</span><h4>SUPPORT PEOPLE AROUND YOU</h4><p>Offer help when someone experiences discrimination or feels excluded. Sometimes listening, checking in or helping someone find the right support can make a meaningful difference.</p></article>
+        <article class="action-card reveal"><span class="action-card__num">05</span><h4>KEEP LEARNING</h4><p>Learn about different cultures, histories and communities. Understanding differences can help reduce prejudice and encourage mutual respect.</p></article>
+      </div>
+    </div>
+
+    <!-- 6.2 checklist -->
+    <div class="block" id="checklist-block">
+      <div class="block__head reveal"><p class="eyebrow">6.2 / EVERYDAY ACTIONS</p><h3 class="block-title">WHAT CAN YOU DO TODAY?</h3></div>
+      <div class="checklist-wrap reveal">
+        <div class="checklist-progress"><div class="checklist-progress__bar"><span id="progressBar"></span></div><p id="progressText" data-no-i18n>0 of 6 completed</p></div>
+        <ul class="checklist" id="checklist">
+          <li><label><input type="checkbox" /><span class="box" aria-hidden="true"></span><span>Learn something about a culture different from your own.</span></label></li>
+          <li><label><input type="checkbox" /><span class="box" aria-hidden="true"></span><span>Question a stereotype when you encounter one.</span></label></li>
+          <li><label><input type="checkbox" /><span class="box" aria-hidden="true"></span><span>Listen to someone else's experience without judging.</span></label></li>
+          <li><label><input type="checkbox" /><span class="box" aria-hidden="true"></span><span>Support someone who feels excluded.</span></label></li>
+          <li><label><input type="checkbox" /><span class="box" aria-hidden="true"></span><span>Share reliable anti-racism resources.</span></label></li>
+          <li><label><input type="checkbox" /><span class="box" aria-hidden="true"></span><span>Encourage respectful conversations in your community.</span></label></li>
+        </ul>
+        <p class="fineprint">Your ticks stay in this browser only. No personal information is collected and no account is required.</p>
+      </div>
+    </div>
+
+    <!-- 6.3 about -->
+    <div class="block" id="about">
+      <div class="block__head reveal"><p class="eyebrow">6.3 / ABOUT</p><h3 class="block-title">ABOUT THIS PROJECT</h3></div>
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p>STAND AGAINST RACISM is an educational and community resource initiative designed to raise awareness of racial discrimination and make support information easier to access.</p>
+          <p>The project brings together educational information, international support organizations and practical guidance for students and communities.</p>
+          <p>Our goal is to help people recognize discrimination, understand available support and contribute to a more inclusive environment.</p>
+          <div class="message"><p>"Race, ethnicity and cultural background should never determine how someone is treated."</p><strong>RACISM IS NEVER OKAY.</strong><strong>RESPECT HAS NO BORDERS.</strong></div>
+        </div>
+        <div class="goals reveal">
+          <h4>OUR GOALS</h4>
+          <ul>
+            <li>Raise awareness of racial discrimination.</li>
+            <li>Make support resources easier to find.</li>
+            <li>Improve access to information for international students.</li>
+            <li>Encourage respect across different cultures.</li>
+            <li>Promote a safer and more inclusive community.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6.4 disclaimer -->
+    <div class="disclaimer reveal">
+      <p class="eyebrow">6.4 / DISCLAIMER</p>
+      <p>This website is an educational information and resource platform. It does not replace emergency services, professional legal advice or qualified mental health support.</p>
+      <p>Organization details, contact information, eligibility and opening hours may change. Please check the official website of each organization for the latest information.</p>
+      <p>If you or someone else is in immediate danger, contact the relevant emergency service in your country.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand brand--footer" href="#home"><span class="brand__mark" aria-hidden="true"></span><span class="brand__text">STAND<br />AGAINST RACISM</span></a>
+        <p>RACISM IS NEVER OKAY.</p>
+        <span>YOUR VOICE. YOUR RIGHTS. YOUR SUPPORT.</span>
+      </div>
+      <div class="footer__links">
+        <div><h5>EXPLORE</h5><a href="#home">Home</a><a href="#understand">Understand Racism</a><a href="#find-support">Find Support</a><a href="#rights">Know Your Rights</a><a href="#take-action">Take Action</a><a href="#about">About</a></div>
+        <div><h5>SUPPORT</h5><a href="#find-support">Organizations &amp; hotlines</a><a href="#find-support">Emergency information</a><a href="#rights">Reporting options</a><a href="#rights">International students</a></div>
+        <div><h5>INFORMATION</h5><a href="#about">About this project</a><a href="#take-action">Everyday checklist</a><a href="#understand">Myths &amp; facts</a><a href="#about">Disclaimer</a></div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© STAND AGAINST RACISM — Educational information and resource platform.</p>
+      <p>Everyone deserves dignity, equality and respect.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
