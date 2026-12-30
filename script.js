@@ -10,14 +10,121 @@
 */
 const SOURCE = window.I18N_SOURCE || [];
 const DICT = window.I18N || {};
-const LANG_CODES = { en:'EN', 'zh-CN':'ZH', ja:'JA', ko:'KO', fr:'FR', es:'ES', hi:'HI', ur:'UR', ms:'MS', ar:'AR' };
+const LANG_CODES = { en:'EN', de:'DE', 'zh-CN':'ZH', ja:'JA', ko:'KO', fr:'FR', es:'ES', hi:'HI', ur:'UR', ms:'MS', ar:'AR' };
 let currentLang = 'en';
 let tMap = new Map();
 const originalNodes = new WeakMap();
 
+const germanyText = {
+ de:['Deutschland','Polizei','Feuerwehr und Rettungsdienst','Beratung zu Diskriminierung, deinen Rechten und Hilfsangeboten.','Finde Beratung vor Ort nach rassistischer, antisemitischer oder rechter Gewalt.','Telefonische Unterstützung für Betroffene von Straftaten.','Telefonische Unterstützung bei seelischen Belastungen auf Deutsch.','Asiatisch-deutsches Netzwerk für Begegnungen, Kultur und Medien.'],
+  "en": [
+    "Germany",
+    "Police",
+    "Fire & ambulance",
+    "Advice on discrimination, your rights and available support.",
+    "Find local counselling after racist, antisemitic or far-right violence.",
+    "Telephone support for people affected by crime.",
+    "Emotional support by phone in German.",
+    "Asian German network for community events, culture and media."
+  ],
+  "zh-CN": [
+    "德国",
+    "报警",
+    "消防和急救",
+    "提供歧视问题咨询，介绍相关权利和求助渠道。",
+    "查找当地为遭遇种族主义、反犹或极右翼暴力的人提供的咨询服务。",
+    "为犯罪受害者提供电话支持。",
+    "提供德语电话倾听与情绪支持。",
+    "德国亚裔社群网络，关注社区活动、文化与媒体。"
+  ],
+  "ja": [
+    "ドイツ",
+    "警察",
+    "消防・救急",
+    "差別に関する権利や支援の相談。",
+    "人種差別、反ユダヤ主義、極右による暴力の地域相談窓口。",
+    "犯罪被害者の電話相談。",
+    "ドイツ語による心の電話相談。",
+    "ドイツのアジア系コミュニティの文化・メディア活動。"
+  ],
+  "ko": [
+    "독일",
+    "경찰",
+    "소방 및 구급",
+    "차별 관련 권리와 지원 상담.",
+    "인종차별, 반유대주의 및 극우 폭력 피해 지역 상담소 찾기.",
+    "범죄 피해자 전화 상담.",
+    "독일어 정서 지원 전화.",
+    "독일 아시아계 커뮤니티의 문화 및 미디어 네트워크."
+  ],
+  "fr": [
+    "Allemagne",
+    "Police",
+    "Pompiers et secours",
+    "Conseils sur les discriminations, vos droits et les aides.",
+    "Trouver un soutien local après des violences racistes, antisémites ou d’extrême droite.",
+    "Aide téléphonique aux victimes d’infractions.",
+    "Écoute téléphonique en allemand.",
+    "Réseau germano-asiatique pour la culture, les médias et les rencontres."
+  ],
+  "es": [
+    "Alemania",
+    "Policía",
+    "Bomberos y ambulancia",
+    "Orientación sobre discriminación, derechos y apoyo.",
+    "Apoyo local tras violencia racista, antisemita o de extrema derecha.",
+    "Atención telefónica a víctimas de delitos.",
+    "Apoyo emocional por teléfono en alemán.",
+    "Red asiático-alemana de cultura, medios y eventos comunitarios."
+  ],
+  "hi": [
+    "जर्मनी",
+    "पुलिस",
+    "दमकल और एम्बुलेंस",
+    "भेदभाव, अधिकारों और सहायता पर सलाह।",
+    "नस्लवादी, यहूदी विरोधी या धुर दक्षिणपंथी हिंसा के बाद स्थानीय परामर्श खोजें।",
+    "अपराध पीड़ितों के लिए फोन सहायता।",
+    "जर्मन भाषा में फोन पर भावनात्मक सहायता।",
+    "एशियाई जर्मन समुदाय का सांस्कृतिक और मीडिया नेटवर्क।"
+  ],
+  "ur": [
+    "جرمنی",
+    "پولیس",
+    "فائر بریگیڈ اور ایمبولینس",
+    "امتیازی سلوک، حقوق اور مدد سے متعلق مشورہ۔",
+    "نسل پرستانہ، یہود مخالف یا انتہائی دائیں بازو کے تشدد کے بعد مقامی مشاورت تلاش کریں۔",
+    "جرائم کے متاثرین کے لیے فون پر مدد۔",
+    "جرمن زبان میں فون پر جذباتی مدد۔",
+    "ایشین جرمن کمیونٹی کا ثقافتی اور میڈیا نیٹ ورک۔"
+  ],
+  "ms": [
+    "Jerman",
+    "Polis",
+    "Bomba dan ambulans",
+    "Nasihat tentang diskriminasi, hak dan sokongan.",
+    "Cari kaunseling tempatan selepas keganasan perkauman, antisemitik atau pelampau kanan.",
+    "Sokongan telefon untuk mangsa jenayah.",
+    "Sokongan emosi melalui telefon dalam bahasa Jerman.",
+    "Rangkaian komuniti Asia-Jerman untuk acara, budaya dan media."
+  ],
+  "ar": [
+    "ألمانيا",
+    "الشرطة",
+    "الإطفاء والإسعاف",
+    "مشورة بشأن التمييز والحقوق والدعم المتاح.",
+    "ابحث عن استشارات محلية بعد التعرض لعنف عنصري أو معادٍ للسامية أو يميني متطرف.",
+    "دعم هاتفي لضحايا الجرائم.",
+    "دعم نفسي عبر الهاتف بالألمانية.",
+    "شبكة آسيوية ألمانية للفعاليات المجتمعية والثقافة والإعلام."
+  ]
+};
 function buildTranslationMap(){
   const arr = DICT[currentLang] || [];
   tMap = new Map();
+  if(currentLang==="de") tMap=new Map(Object.entries(window.DE_TEXT));
+  const local=germanyText[currentLang];
+  germanyText.en.forEach((key,i)=>tMap.set(key,local[i]));
+  tMap.set('GERMANY',local[0].toUpperCase());
   SOURCE.forEach((s,i)=>{ if(arr[i] && arr[i] !== s) tMap.set(s, arr[i]); });
 }
 function t(s){ return tMap.get(s) || s; }
@@ -50,7 +157,7 @@ function applyStaticTranslations(root){
    Fields: country, name, cats[], desc (EN), cn (original service note),
    phones:[{label,number}], email, web, extra:[{label,url}], note, verify, emergency
 */
-const organizations = [
+const records = [
   /* ============ UNITED STATES ============ */
   { country:'us', name:'Stop AAPI Hate', cats:['emergency'],
     desc:'Reporting channel for anti-Asian hate incidents, data collection and related support resources.',
@@ -372,6 +479,11 @@ const organizations = [
     web:'https://www.asiannetwork.org.nz/' },
 
   /* ============ INTERNATIONAL ============ */
+  {"country":"de","name":"Antidiskriminierungsstelle des Bundes","cats":["legal","rights"],"desc":"Advice on discrimination, your rights and available support.","cn":"提供歧视问题咨询，介绍相关权利和求助渠道。","web":"https://www.antidiskriminierungsstelle.de/"},
+  {"country":"de","name":"VBRG","cats":["anti"],"desc":"Find local counselling after racist, antisemitic or far-right violence.","cn":"查找当地为遭遇种族主义、反犹或极右翼暴力的人提供的咨询服务。","web":"https://verband-brg.de/beratung/"},
+  {"country":"de","name":"WEISSER RING – Opfer-Telefon","cats":["emergency"],"desc":"Telephone support for people affected by crime.","cn":"为犯罪受害者提供电话支持。","web":"https://weisser-ring.de/hilfe-fuer-opfer/opfer-telefon","phones":[{"label":"Hotline","number":"116 006"}]},
+  {"country":"de","name":"TelefonSeelsorge Deutschland","cats":["health"],"desc":"Emotional support by phone in German.","cn":"提供德语电话倾听与情绪支持。","web":"https://www.telefonseelsorge.de/telefon/","phones":[{"label":"Hotline","number":"116 123"}]},
+  {"country":"de","name":"korientation e.V.","cats":["community"],"desc":"Asian German network for community events, culture and media.","cn":"德国亚裔社群网络，关注社区活动、文化与媒体。","web":"https://www.korientation.de/"},
   { country:'intl', name:'United Nations Office of the High Commissioner for Human Rights (OHCHR)', cats:['rights'],
     desc:'UN human rights office — global human rights protection information.',
     cn:'联合国人权事务高级专员办事处，关注全球人权保护。',
@@ -398,7 +510,7 @@ const organizations = [
     web:'https://www.icj.org/' }
 ];
 
-const countryLabels = { all:'ALL COUNTRIES', us:'UNITED STATES', uk:'UNITED KINGDOM', ca:'CANADA', au:'AUSTRALIA', nz:'NEW ZEALAND', intl:'INTERNATIONAL' };
+const countryLabels = { all:'ALL COUNTRIES', us:'UNITED STATES', uk:'UNITED KINGDOM', ca:'CANADA', au:'AUSTRALIA', nz:'NEW ZEALAND', de:'GERMANY', intl:'INTERNATIONAL' };
 const categoryLabels = { emergency:'EMERGENCY & REPORTING', anti:'ANTI-RACISM', community:'ASIAN & CHINESE COMMUNITY', legal:'LEGAL SUPPORT', health:'MENTAL HEALTH', rights:'HUMAN RIGHTS' };
 
 let activeCountry = 'all';
@@ -406,13 +518,31 @@ let activeCat = 'all';
 let activeQuery = '';
 
 /* ---------- Render directory ---------- */
+// Group services by website within each country. Keep the source records for review.
+const directory = new Map();
+for (const entry of records) {
+  const key = entry.country + ':' + (entry.web || entry.name);
+  const item = directory.get(key);
+  if (!item) {
+    directory.set(key, {...entry, phones:entry.verify ? [] : entry.phones,
+      extra:entry.extra?.filter(link=>link.url!==entry.web), services:[]});
+  } else {
+    item.cats = [...new Set([...item.cats,...entry.cats])];
+    if (!entry.name.endsWith('Community Resource')) item.services.push(entry);
+    if (!entry.verify && !item.verify) {
+      item.email ||= entry.email;
+      item.phones = [...new Map([...(item.phones||[]),...(entry.phones||[])].map(p=>[p.number,p])).values()];
+    }
+  }
+}
+const organizations = [...directory.values()];
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
 function contactList(o){
   const rows = [];
   (o.phones||[]).forEach(p=>{
     const digits = p.number.replace(/[^\d+]/g,'');
-    rows.push(`<li><span class="ico">TEL</span><span><span style="color:var(--muted)">${escapeHTML(p.label)}: </span><a href="tel:${digits}">${escapeHTML(p.number)}</a></span></li>`);
+    rows.push(`<li><span class="ico">TEL</span><span><span style="color:var(--muted)">${escapeHTML(t(p.label))}: </span><a href="tel:${digits}">${escapeHTML(p.number)}</a></span></li>`);
   });
   if(o.email){
     rows.push(`<li><span class="ico">@</span><span><a href="mailto:${escapeHTML(o.email)}">${escapeHTML(o.email)}</a></span></li>`);
@@ -421,7 +551,7 @@ function contactList(o){
     rows.push(`<li><span class="ico">WEB</span><span><a href="${escapeHTML(o.web)}" target="_blank" rel="noopener noreferrer">${escapeHTML(t('Visit official website'))} ↗</a></span></li>`);
   }
   (o.extra||[]).forEach(x=>{
-    rows.push(`<li><span class="ico">→</span><span><a href="${escapeHTML(x.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(x.label)} ↗</a></span></li>`);
+    rows.push(`<li><span class="ico">→</span><span><a href="${escapeHTML(x.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(t(x.label))} ↗</a></span></li>`);
   });
   return rows.length ? `<ul class="org-card__contacts">${rows.join('')}</ul>` : '';
 }
@@ -443,6 +573,7 @@ function orgCard(o){
     descPrimary = t(o.desc);
   }
 
+  for(const service of o.services) descPrimary += " " + (currentLang==="zh-CN" ? service.cn || t(service.desc) : t(service.desc));
   const countryText = t(countryLabels[o.country]);
   const catText = escapeHTML(primary==='emergency' ? t('EMERGENCY & REPORTING') : t(categoryLabels[primary]||''));
   return `<article class="org-card${o.emergency?' org-card--emergency':''}" data-country="${o.country}" data-cats="${o.cats.join(' ')}">
@@ -455,13 +586,17 @@ function orgCard(o){
   </article>`;
 }
 
-function renderDirectory(){
+const more = document.getElementById('more');
+let limit = 9;
+more.onclick = () => {limit += 9; renderDirectory(false);};
+function renderDirectory(reset=true){
+  if(reset) limit=9;
   const q = activeQuery.trim().toLowerCase();
   const list = organizations.filter(o=>{
     if(activeCountry!=='all' && o.country!==activeCountry) return false;
     if(activeCat!=='all' && !o.cats.includes(activeCat)) return false;
     if(q){
-      const hay = [o.name,o.desc,o.cn,t(o.desc),countryLabels[o.country],t(countryLabels[o.country]),
+      const hay = [o.country==="de"?"Deutschland Germany 德国":"",o.services.map(s=>[s.name,s.desc,s.cn,t(s.desc)].join(" ")).join(" "),o.name,o.desc,o.cn,t(o.desc),countryLabels[o.country],t(countryLabels[o.country]),
         o.cats.map(c=>categoryLabels[c]).join(' '),o.cats.map(c=>t(categoryLabels[c])).join(' '),
         (o.phones||[]).map(p=>p.number+' '+p.label).join(' '),o.email||''].join(' ').toLowerCase();
       if(!hay.includes(q)) return false;
@@ -470,12 +605,18 @@ function renderDirectory(){
   });
   const grid = document.getElementById('orgGrid');
   const empty = document.getElementById('emptyState');
-  grid.innerHTML = list.map(orgCard).join('');
+  grid.innerHTML = list.slice(0,limit).map(orgCard).join('');
+  more.hidden = list.length <= limit;
+  more.textContent = prompts[currentLang][3] + ' (' + Math.max(0,list.length-limit) + ')';
+  if(!reset && grid.children[limit-9]){
+    grid.children[limit-9].tabIndex=-1;
+    grid.children[limit-9].focus({preventScroll:true});
+  }
   empty.hidden = list.length>0;
   const countText = list.length===organizations.length
     ? tpl('Showing all {n} organizations', {n:organizations.length})
     : tpl('Showing {n} of {m} organizations', {n:list.length, m:organizations.length});
-  document.getElementById('resultCount').textContent = countText;
+  document.getElementById('resultCount').textContent = limit < list.length ? Math.min(limit,list.length)+" / "+list.length : countText;
   document.getElementById('emptyState').textContent = t('No organizations match your search. Try a different keyword or category.');
   observeReveals(grid);
 }
@@ -499,27 +640,16 @@ document.getElementById('orgSearch').addEventListener('input',e=>{
   activeQuery = e.target.value;
   renderDirectory();
 });
-document.querySelectorAll('.country-card').forEach(card=>{
-  card.addEventListener('click',()=>{
-    const c = card.dataset.country;
-    const tab = document.querySelector(`.tab[data-filter="${c}"]`);
-    if(tab){
-      document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('is-active');t.setAttribute('aria-selected','false');});
-      tab.classList.add('is-active'); tab.setAttribute('aria-selected','true');
-      activeCountry = c; renderDirectory();
-    }
-  });
-});
-
 /* ---------- Emergency contacts ---------- */
 const emergencies = [
   {country:'United States',number:'911'},{country:'Canada',number:'911'},
   {country:'United Kingdom',number:'999'},{country:'Australia',number:'000'},
-  {country:'New Zealand',number:'111'}
+  {country:'New Zealand',number:'111'}, {country:'Germany',number:'110',service:'Police'}
 ];
 function renderDynamic(){
+const emergencyLabel=e=>escapeHTML(t(e.country)+(e.service?' · '+t(e.service):''));
 document.getElementById('emergencyGrid').innerHTML = emergencies.map(e=>
-  `<div class="emergency-item"><span>${escapeHTML(t(e.country))}</span><strong><a href="tel:${e.number}">${e.number}</a></strong></div>`
+  `<div class="emergency-item"><span>${escapeHTML(t(e.country))}</span><strong><a aria-label="${emergencyLabel(e)} ${e.number}" href="tel:${e.number}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4q0 2-3 2C10 21 3 14 2 6q0-3 2-3Z"/></svg>${e.number}</a></strong></div>`
 ).join('');
 
 /* ---------- Rights authorities ---------- */
@@ -528,7 +658,8 @@ const authorities = [
   {country:'UNITED KINGDOM',name:'Equality Advisory and Support Service (EASS)',web:'https://www.equalityadvisoryservice.com/',role:'Advice and support on equality rights and discrimination.',num:'02'},
   {country:'CANADA',name:'Canadian Human Rights Commission',web:'https://www.chrc-ccdp.gc.ca/',role:'Federal human rights commission — rights and discrimination complaint information.',num:'03'},
   {country:'AUSTRALIA',name:'Australian Human Rights Commission',web:'https://humanrights.gov.au/',role:'National human rights body — rights and discrimination complaint information.',num:'04'},
-  {country:'NEW ZEALAND',name:'New Zealand Human Rights Commission',web:'https://tikatangata.org.nz/',role:'National human rights commission — rights and complaint information.',num:'05'}
+  {country:'NEW ZEALAND',name:'New Zealand Human Rights Commission',web:'https://tikatangata.org.nz/',role:'National human rights commission — rights and complaint information.',num:'05'},
+  {"country":"GERMANY","name":"Antidiskriminierungsstelle des Bundes","web":"https://www.antidiskriminierungsstelle.de/","role":"Advice on discrimination, your rights and available support.","num":"06"}
 ];
 document.getElementById('rightsGrid').innerHTML = authorities.map(a=>
   `<article class="info-card"><span class="info-card__num">${a.num}</span><p class="org-card__country">${escapeHTML(t(a.country))}</p><h4>${escapeHTML(a.name)}</h4><p>${escapeHTML(t(a.role))}</p><p class="phrase"><em><a href="${a.web}" target="_blank" rel="noopener noreferrer">${escapeHTML(t('Official website'))} ↗</a></em></p></article>`
@@ -548,23 +679,6 @@ document.getElementById('verifyNotes').innerHTML = verificationNotes.map(([h,ite
 ).join('');
 }
 
-/* ---------- Interactive checklist ---------- */
-const checklist = document.getElementById('checklist');
-const boxes = [...checklist.querySelectorAll('input[type="checkbox"]')];
-const KEY = 'sar-checklist';
-try{
-  const saved = JSON.parse(localStorage.getItem(KEY)||'[]');
-  boxes.forEach((b,i)=>{ if(saved[i]) b.checked = true; });
-}catch(e){}
-function updateProgress(){
-  const done = boxes.filter(b=>b.checked).length;
-  document.getElementById('progressBar').style.width = (done/boxes.length*100)+'%';
-  document.getElementById('progressText').textContent = tpl('{n} of {m} completed', {n:done, m:boxes.length});
-  try{ localStorage.setItem(KEY,JSON.stringify(boxes.map(b=>b.checked))); }catch(e){}
-}
-boxes.forEach(b=>b.addEventListener('change',updateProgress));
-updateProgress();
-
 /* ---------- Mobile menu ---------- */
 const toggle = document.getElementById('navToggle');
 const menu = document.getElementById('navMenu');
@@ -579,7 +693,7 @@ menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
 }));
 
 /* ---------- Scrollspy ---------- */
-const sectionIds = ['home','understand','find-support','rights','take-action','about'];
+const sectionIds = ['home','find-support','rights','understand','take-action','about'];
 const navLinks = [...document.querySelectorAll('.nav-link')];
 const sections = sectionIds.map(id=>document.getElementById(id)).filter(Boolean);
 function spy(){
@@ -603,17 +717,41 @@ function observeReveals(root=document){
       entries.forEach(entry=>{
         if(entry.isIntersecting){ entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
       });
-    },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    },{threshold:0,rootMargin:'0px 0px 30px 0px'});
   }
   items.forEach(i=>observer.observe(i));
 }
 observeReveals();
 
 /* ---------- Language switcher ---------- */
-const langSwitch = document.getElementById('langSwitch');
-const langBtn = document.getElementById('langBtn');
-const langPanel = document.getElementById('langPanel');
-
+const language = document.getElementById('language');
+const backTop = document.getElementById('backTop');
+const labels = {
+ de:['Sprache','Nach oben'],
+ en:['Translate','Back to top'], 'zh-CN':['翻译','回到顶部'], ja:['翻訳','ページ上部へ'],
+ ko:['번역','맨 위로'],fr:['Traduire','Retour en haut'],es:['Traducir','Volver arriba'],
+ hi:['अनुवाद','ऊपर जाएँ'],ur:['ترجمہ','اوپر جائیں'],ms:['Terjemah','Kembali ke atas'],ar:['ترجمة','العودة للأعلى']
+};
+const emergencyCopy={
+ de:['Notrufnummern','Bei akuter Gefahr wähle den örtlichen Notruf. Für Deutschland ist hier der Polizeinotruf angegeben.'],
+ en:['Emergency contacts','In immediate danger? Call the emergency number for your location.'],
+ 'zh-CN':['紧急求助电话','如有紧急危险，请拨打你所在国家的紧急电话。'],
+ ja:['緊急通報先','差し迫った危険がある場合は、現在地の緊急番号に電話してください。'],
+ ko:['긴급 연락처','즉각적인 위험에 처했다면 현재 위치의 긴급 번호로 전화하세요.'],
+ fr:['Numéros d’urgence','En cas de danger immédiat, appelez le numéro d’urgence local.'],
+ es:['Teléfonos de emergencia','Si hay peligro inmediato, llama al número de emergencias local.'],
+ hi:['आपातकालीन संपर्क','तत्काल खतरे में अपने क्षेत्र के आपातकालीन नंबर पर कॉल करें।'],
+ ur:['ہنگامی رابطے','فوری خطرے کی صورت میں اپنے علاقے کے ہنگامی نمبر پر کال کریں۔'],
+ ms:['Nombor kecemasan','Jika anda dalam bahaya segera, hubungi nombor kecemasan setempat.'],
+ ar:['أرقام الطوارئ','في حال وجود خطر فوري، اتصل برقم الطوارئ في موقعك الحالي.']
+};
+function openLesson(){
+ const topic=document.getElementById(location.hash.slice(1));
+ if(topic?.matches('details.lesson')) topic.open=true;
+}
+window.addEventListener('hashchange',openLesson);
+document.querySelectorAll('a[href="#myths"]').forEach(a=>a.addEventListener('click',()=>document.getElementById('myths').open=true));
+openLesson();
 function setLanguage(lang){
   currentLang = DICT[lang] ? lang : 'en';
   try{ localStorage.setItem('sar-lang', currentLang); }catch(e){}
@@ -621,19 +759,12 @@ function setLanguage(lang){
   document.documentElement.dir = (currentLang === 'ar' || currentLang === 'ur') ? 'rtl' : 'ltr';
   buildTranslationMap();
 
-  document.getElementById('langCurrent').textContent = LANG_CODES[currentLang] || 'EN';
-  langPanel.querySelectorAll('button[data-lang]').forEach(b=>{
-    b.setAttribute('aria-selected', String(b.dataset.lang===currentLang));
-  });
-  // Keep the hero top-right picker in sync with the header switcher
-  const heroCode = document.getElementById('heroLangCode');
-  if(heroCode) heroCode.textContent = LANG_CODES[currentLang] || 'EN';
-  const heroPanel = document.getElementById('heroLangPanel');
-  if(heroPanel){
-    heroPanel.querySelectorAll('button[data-lang]').forEach(b=>{
-      b.setAttribute('aria-selected', String(b.dataset.lang===currentLang));
-    });
-  }
+  language.value=currentLang;
+  const [translate,topLabel]=labels[currentLang];
+  document.getElementById('translateLabel').textContent=translate;
+  language.setAttribute('aria-label',translate+' · Language');
+  backTop.title=topLabel;
+  backTop.setAttribute('aria-label',topLabel);
   document.title = t(SOURCE[0] || 'STAND AGAINST RACISM');
   document.getElementById('orgSearch').placeholder = t('Search by organization, country, support type or language…');
   document.getElementById('countryTabs').setAttribute('aria-label', t('Filter by country'));
@@ -641,64 +772,52 @@ function setLanguage(lang){
   document.querySelector('.nav').setAttribute('aria-label', t('Main navigation'));
   toggle.setAttribute('aria-label', t('Open menu'));
 
+  document.querySelectorAll('.help-topics summary h3').forEach((heading,i)=>heading.textContent=prompts[currentLang][i]);
   applyStaticTranslations(document.body);
+  document.getElementById('emergencyTitle').textContent=emergencyCopy[currentLang][0];
+  document.getElementById('emergencyNote').textContent=emergencyCopy[currentLang][1];
   renderDirectory();
   renderDynamic();
-  updateProgress();
+
 }
 
-langBtn.addEventListener('click', e=>{
-  e.stopPropagation();
-  const open = langPanel.classList.toggle('is-open');
-  langBtn.setAttribute('aria-expanded', String(open));
+language.addEventListener('change',()=>{
+  menu.classList.remove('is-open');
+  toggle.setAttribute('aria-expanded','false');
+  setLanguage(language.value);
 });
-document.addEventListener('click', e=>{
-  if(langSwitch && !langSwitch.contains(e.target)){
-    langPanel.classList.remove('is-open');
-    langBtn.setAttribute('aria-expanded','false');
-  }
-});
-langPanel.addEventListener('click', e=>{
-  const b = e.target.closest('button[data-lang]');
-  if(!b) return;
-  setLanguage(b.dataset.lang);
-  langPanel.classList.remove('is-open');
-  langBtn.setAttribute('aria-expanded','false');
-});
-
-/* Hero top-right language picker: small button toggles a dropdown */
-const heroLangPick = document.querySelector('.hero__langpick');
-const heroLangBtn = document.getElementById('heroLangBtn');
-const heroLangPanel = document.getElementById('heroLangPanel');
-function closeHeroLang(){
-  if(!heroLangPanel) return;
-  heroLangPanel.classList.remove('is-open');
-  if(heroLangBtn) heroLangBtn.setAttribute('aria-expanded','false');
+const readingProgress=document.getElementById('readingProgress');
+function updateTopButton(){
+  backTop.hidden=window.scrollY<320;
+  const distance=document.documentElement.scrollHeight-innerHeight;
+  readingProgress.style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/Math.max(1,distance)))+')';
 }
-if(heroLangBtn && heroLangPanel){
-  heroLangBtn.addEventListener('click', e=>{
-    e.stopPropagation();
-    const open = heroLangPanel.classList.toggle('is-open');
-    heroLangBtn.setAttribute('aria-expanded', String(open));
-    // Never leave both dropdowns open at once
-    langPanel.classList.remove('is-open');
-    langBtn.setAttribute('aria-expanded','false');
-  });
-  heroLangPanel.addEventListener('click', e=>{
-    const b = e.target.closest('button[data-lang]');
-    if(!b) return;
-    setLanguage(b.dataset.lang);
-    closeHeroLang();
-  });
-}
-document.addEventListener('click', e=>{
-  if(heroLangPick && !heroLangPick.contains(e.target)) closeHeroLang();
-});
-document.addEventListener('keydown', e=>{
-  if(e.key === 'Escape') closeHeroLang();
+if('ResizeObserver' in window) new ResizeObserver(updateTopButton).observe(document.body);
+window.addEventListener('scroll',updateTopButton,{passive:true});
+updateTopButton();
+backTop.addEventListener('click',()=>{
+  menu.classList.remove('is-open');
+  toggle.setAttribute('aria-expanded','false');
+  document.getElementById('language').focus({preventScroll:true});
+  window.scrollTo({top:0,behavior:'instant'});
 });
 
 /* ---------- Initial render ---------- */
+const prompts={
+ de:['Ich habe Rassismus erlebt','Ich habe Rassismus beobachtet','Ich brauche Hilfe in der Schule','Mehr anzeigen'],
+ en:['I experienced racism','I witnessed racism','I need help at school','Show more'],
+ 'zh-CN':['我遭遇了种族歧视','我目睹了种族歧视','我需要校园帮助','显示更多'],
+ ja:['差別を受けた','差別を目撃した','学校で相談したい','もっと見る'],
+ ko:['차별을 겪었어요','차별을 목격했어요','학교에서 도움이 필요해요','더 보기'],
+ fr:['J’ai subi du racisme','J’ai été témoin de racisme','Aide à l’école','Voir plus'],
+ es:['He sufrido racismo','He presenciado racismo','Ayuda en la escuela','Ver más'],
+ hi:['मेरे साथ नस्लवाद हुआ','मैंने नस्लवाद देखा','स्कूल में मदद चाहिए','और देखें'],
+ ur:['مجھے نسل پرستی کا سامنا ہوا','میں نے نسل پرستی دیکھی','اسکول میں مدد چاہیے','مزید دیکھیں'],
+ ms:['Saya mengalami perkauman','Saya menyaksikan perkauman','Bantuan di sekolah','Lihat lagi'],
+ ar:['تعرضت للعنصرية','شهدت موقفًا عنصريًا','أحتاج إلى مساعدة في المدرسة','عرض المزيد']
+};
 let savedLang = 'en';
 try{ savedLang = localStorage.getItem('sar-lang') || 'en'; }catch(e){}
 setLanguage(savedLang);
+
+
