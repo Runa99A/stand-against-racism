@@ -118,10 +118,79 @@ const germanyText = {
     "شبكة آسيوية ألمانية للفعاليات المجتمعية والثقافة والإعلام."
   ]
 };
+const resourceText = {
+  "en": [
+    "Support for people who experience or witness hate incidents. The helpline only serves certain areas of the UK. Check local coverage before calling.",
+    "Check local coverage",
+    "This community reporting centre documents anti-Asian racism in Canada. Submitting a report here does not notify police or request emergency assistance.",
+    "Community reporting centre"
+  ],
+  "zh-CN": [
+    "为遭遇或目睹仇恨事件的人提供支持。热线仅覆盖英国部分地区，请在拨打前查询当地是否在服务范围内。",
+    "查询服务覆盖地区",
+    "这是加拿大收集和记录反亚裔歧视事件的社区渠道。在这里提交记录不会向警方报警，也不会呼叫紧急救援。",
+    "社区事件记录中心"
+  ],
+  "de": [
+    "Hilfe für Betroffene und Zeugen von Hassvorfällen. Die Hotline ist nur in Teilen des Vereinigten Königreichs verfügbar. Prüfe vor dem Anruf, ob dein Ort dazugehört.",
+    "Verfügbarkeit vor Ort prüfen",
+    "Diese Meldestelle der Community dokumentiert antiasiatischen Rassismus in Kanada. Eine Meldung hier alarmiert weder die Polizei noch den Rettungsdienst.",
+    "Meldestelle der Community"
+  ],
+  "ja": [
+    "ヘイト被害に遭った方や目撃した方を支援します。相談電話は英国の一部地域のみが対象です。電話の前に対象地域をご確認ください。",
+    "対象地域を確認",
+    "カナダでアジア系の人々に対する差別を収集・記録する地域の窓口です。ここでの報告は警察への通報や緊急救助の要請にはなりません。",
+    "コミュニティの報告窓口"
+  ],
+  "ko": [
+    "혐오 사건 피해자와 목격자를 지원합니다. 전화 상담은 영국 일부 지역에서만 제공됩니다. 전화하기 전에 해당 지역이 포함되는지 확인하세요.",
+    "서비스 지역 확인",
+    "캐나다에서 아시아계 차별 사례를 수집하고 기록하는 지역사회 창구입니다. 여기에 접수해도 경찰 신고나 긴급 구조 요청은 이루어지지 않습니다.",
+    "지역사회 사례 접수처"
+  ],
+  "fr": [
+    "Soutien aux victimes et témoins d’actes de haine. La ligne ne couvre que certaines zones du Royaume-Uni. Vérifiez la couverture locale avant d’appeler.",
+    "Vérifier la couverture locale",
+    "Ce centre communautaire recense les actes de racisme anti-asiatique au Canada. Un signalement ici ne prévient ni la police ni les secours.",
+    "Centre de signalement communautaire"
+  ],
+  "es": [
+    "Apoyo para víctimas y testigos de incidentes de odio. La línea solo cubre ciertas zonas del Reino Unido. Consulta la cobertura local antes de llamar.",
+    "Consultar la cobertura local",
+    "Este centro comunitario registra casos de racismo contra personas de origen asiático en Canadá. Informar aquí no avisa a la policía ni solicita ayuda de emergencia.",
+    "Centro comunitario de registro"
+  ],
+  "hi": [
+    "नफ़रत की घटनाओं से प्रभावित लोगों और गवाहों के लिए सहायता। हेल्पलाइन ब्रिटेन के कुछ ही इलाकों में उपलब्ध है। कॉल करने से पहले अपना इलाका जाँचें।",
+    "सेवा क्षेत्र जाँचें",
+    "यह सामुदायिक केंद्र कनाडा में एशियाई मूल के लोगों के खिलाफ भेदभाव की घटनाएँ दर्ज करता है। यहाँ रिपोर्ट करने से पुलिस को सूचना नहीं जाती और आपातकालीन मदद नहीं बुलाई जाती।",
+    "सामुदायिक रिपोर्टिंग केंद्र"
+  ],
+  "ur": [
+    "نفرت کے واقعات سے متاثرہ افراد اور گواہوں کے لیے مدد۔ ہیلپ لائن برطانیہ کے کچھ علاقوں میں دستیاب ہے۔ کال سے پہلے اپنے علاقے میں دستیابی دیکھیں۔",
+    "علاقے میں دستیابی دیکھیں",
+    "یہ کمیونٹی مرکز کینیڈا میں ایشیائی نژاد افراد کے خلاف امتیازی واقعات ریکارڈ کرتا ہے۔ یہاں رپورٹ کرنے سے پولیس کو اطلاع نہیں جاتی اور نہ ہی ہنگامی مدد طلب ہوتی ہے۔",
+    "کمیونٹی رپورٹنگ مرکز"
+  ],
+  "ms": [
+    "Sokongan untuk mangsa dan saksi insiden kebencian. Talian ini hanya meliputi kawasan tertentu di United Kingdom. Semak liputan setempat sebelum menelefon.",
+    "Semak liputan setempat",
+    "Pusat komuniti ini merekodkan kejadian diskriminasi terhadap orang Asia di Kanada. Laporan di sini tidak memaklumkan polis atau memanggil bantuan kecemasan.",
+    "Pusat pelaporan komuniti"
+  ],
+  "ar": [
+    "دعم لضحايا حوادث الكراهية والشهود عليها. يغطي الخط مناطق محددة فقط في المملكة المتحدة. تحقق من توفر الخدمة في منطقتك قبل الاتصال.",
+    "تحقق من نطاق الخدمة",
+    "يجمع هذا المركز المجتمعي بلاغات التمييز ضد الآسيويين في كندا ويوثقها. تقديم بلاغ هنا لا يُخطر الشرطة ولا يستدعي خدمات الطوارئ.",
+    "مركز الإبلاغ المجتمعي"
+  ]
+};
 function buildTranslationMap(){
   const arr = DICT[currentLang] || [];
   tMap = new Map();
   if(currentLang==="de") tMap=new Map(Object.entries(window.DE_TEXT));
+  resourceText.en.forEach((key,i)=>tMap.set(key,resourceText[currentLang][i]));
   const local=germanyText[currentLang];
   germanyText.en.forEach((key,i)=>tMap.set(key,local[i]));
   tMap.set('GERMANY',local[0].toUpperCase());
@@ -234,8 +303,8 @@ const records = [
 
   /* ============ UNITED KINGDOM ============ */
   { country:'uk', name:'Stop Hate UK', cats:['emergency'],
-    desc:'Support and reporting channels for people who experience or witness hate incidents.',
-    cn:'为遭遇或目睹仇恨事件的人提供支持和举报渠道。',
+    desc:resourceText.en[0], cn:resourceText['zh-CN'][0],
+    extra:[{label:resourceText.en[1],url:'https://www.stophateuk.org/report-hate-crime/'}],
     phones:[{label:'Hotline',number:'0800 138 1625'}],
     web:'https://www.stophateuk.org/' },
   { country:'uk', name:'True Vision', cats:['emergency'],
@@ -296,11 +365,10 @@ const records = [
     cn:'关注加拿大反亚裔种族歧视，提供相关举报及社区支持资源。',
     phones:[{label:'SMS',number:'1-587-507-3838'}],
     web:'https://act2endracism.ca/' },
-  { country:'ca', name:'Project 1907', cats:['emergency'],
-    desc:'Documents discrimination and hate incidents experienced by Asian communities and raises public awareness.',
-    cn:'记录亚裔社区遭遇的种族歧视和仇恨事件，推动公众关注。',
+  { country:'ca', name:'Project 1907', cats:['community'],
+    desc:resourceText.en[2], cn:resourceText['zh-CN'][2],
     web:'https://www.project1907.org/',
-    extra:[{label:'Reporting page',url:'https://www.project1907.org/report'}] },
+    extra:[{label:resourceText.en[3],url:'https://www.project1907.org/reporting-centre'}] },
   { country:'ca', name:'Canadian Human Rights Commission', cats:['rights','legal'],
     desc:'Canada’s federal human rights commission — information on human rights and discrimination complaints.',
     cn:'加拿大联邦人权委员会，提供人权及歧视投诉相关信息。',
@@ -326,10 +394,7 @@ const records = [
     desc:'Focuses on Chinese Canadian community rights, social participation and related issues.',
     cn:'关注加拿大华人社区权益、社会参与及相关议题。',
     web:'https://ccnctoronto.ca/' },
-  { country:'ca', name:'Project 1907 — Community Records', cats:['community'],
-    desc:'Records discrimination and hate incidents experienced by Asian communities.',
-    cn:'记录亚裔群体遭遇的歧视及仇恨事件。',
-    web:'https://www.project1907.org/' },
+
   { country:'ca', name:'Federation of Asian Canadian Lawyers (FACL)', cats:['legal'],
     desc:'Organisation of Asian Canadian legal professionals focused on legal fairness and Asian community rights.',
     cn:'亚裔加拿大法律专业人士组织，关注法律公平及亚裔社区权益。',
